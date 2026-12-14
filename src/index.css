@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #02040a;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.08), transparent 45%),
+      #02040a;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02040a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0ea5e9, #1e3a8a);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8, #2563eb);
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(12, 24, 54, 0.56), rgba(4, 8, 20, 0.72));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow:
+      0 20px 50px -15px rgba(2, 4, 10, 0.85),
+      inset 0 1px 0 0 rgba(226, 232, 240, 0.1);
+  }
+
+  .glass-panel-hover {
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: rgba(56, 189, 248, 0.38);
+    box-shadow:
+      0 24px 60px -12px rgba(14, 165, 233, 0.2),
+      inset 0 1px 0 0 rgba(125, 211, 252, 0.2);
+  }
+
+  .text-metallic {
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #7dd3fc 75%, #e2e8f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-electric-glow {
+    text-shadow:
+      0 0 24px rgba(56, 189, 248, 0.45),
+      0 0 60px rgba(14, 165, 233, 0.25);
+  }
+
+  .engineering-grid {
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .engineering-dots {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
